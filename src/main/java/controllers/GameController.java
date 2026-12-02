@@ -55,7 +55,17 @@ public class GameController implements Serializable {
     }
 
     public void delRow(GraTO gra) {
-        graList.remove(gra);
+        try {
+            utx.begin();
+            Gra entity = em.find(Gra.class, gra.getId());
+            if (entity != null) {
+                em.remove(entity);
+            }
+            utx.commit();
+            refreshData();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
 
     public String saveData() {
@@ -64,17 +74,38 @@ public class GameController implements Serializable {
             for (GraTO gto : graList) {
                 if (gto.isEdited()) {
                     Gra gra = em.find(Gra.class, gto.getId());
-                    if (gra != null) {
-                        gra.setTytul(gto.getTytul());
-                        gra.setPlatforma(gto.getPlatforma());
-                        gra.setGatunek(gto.getGatunek());
-                        gra.setOcena(gto.getOcena());
-                        gra.setStatus(gto.getStatus());
-                        em.merge(gra);
+                    if (gra == null) {
+                        gra = new Gra();
+                        gra.setId(gto.getId());
                     }
+                    gra.setTytul(gto.getTytul());
+                    gra.setPlatforma(gto.getPlatforma());
+                    gra.setGatunek(gto.getGatunek());
+                    gra.setOcena(gto.getOcena());
+                    gra.setStatus(gto.getStatus());
+                    em.merge(gra);
                 }
                 gto.setEdited(false);
             }
+            utx.commit();
+            refreshData();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        return "";
+    }
+
+    public String addNewGame() {
+        try {
+            utx.begin();
+            Gra nowa = new Gra();
+            nowa.setId(System.currentTimeMillis());
+            nowa.setTytul("Nowa gra");
+            nowa.setPlatforma("PC");
+            nowa.setGatunek("Nieokreślony");
+            nowa.setOcena(0);
+            nowa.setStatus("Do ogrania");
+            em.persist(nowa);
             utx.commit();
             refreshData();
         } catch (Exception ex) {

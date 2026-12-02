@@ -3,6 +3,7 @@
   <persistence-unit name="ProjektPoradziszMateuszPU" transaction-type="JTA">
     <jta-data-source>gameshelfDS</jta-data-source>
     <class>entity.Gra</class>
+    <class>entity.Uzytkownik</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="javax.persistence.schema-generation.database.action" value="create"/>

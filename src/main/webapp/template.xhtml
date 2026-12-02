@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <h:head>
+        <title>#{msg.appName}</title>
+    </h:head>
+    <h:body>
+        <div style="background-color: #333; color: white; padding: 10px;">
+            <h1>#{msg.appName}</h1>
+            <h:form>
+                <h:commandLink value="Strona główna" action="index?faces-redirect=true" style="color: white; margin-right: 20px;" />
+                <h:commandLink value="#{msg.logout}" action="logonWindow?faces-redirect=true" style="color: white;" />
+            </h:form>
+        </div>
+        <div style="padding: 20px;">
+            <ui:insert name="content">Domyślna zawartość</ui:insert>
+        </div>
+        <div style="background-color: #eee; padding: 10px; text-align: center;">
+            Autor: Mateusz Poradzisz | #{msg.appName}
+        </div>
+    </h:body>
+</html>

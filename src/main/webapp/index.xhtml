@@ -2,59 +2,58 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
-    <h:head>
-        <title>GameShelf</title>
-    </h:head>
-    <h:body>
-        <h2>Witaj w #{applicationController.appName}</h2>
-        <h:outputText value="Zalogowany jako: #{sessionController.loggedUser}" />
-        <br/><br/>
-
-        <h:form>
-            <h:dataTable value="#{gameController.graList}" var="g" border="1" cellspacing="2">
-                <h:column>
-                    <f:facet name="header">ID</f:facet>
-                    <h:outputText value="#{g.id}" />
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Tytuł</f:facet>
-                    <h:inputText value="#{g.tytul}" rendered="#{g.edited}" />
-                    <h:outputText value="#{g.tytul}" rendered="#{not g.edited}" />
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Platforma</f:facet>
-                    <h:inputText value="#{g.platforma}" rendered="#{g.edited}" />
-                    <h:outputText value="#{g.platforma}" rendered="#{not g.edited}" />
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Gatunek</f:facet>
-                    <h:inputText value="#{g.gatunek}" rendered="#{g.edited}" />
-                    <h:outputText value="#{g.gatunek}" rendered="#{not g.edited}" />
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Ocena</f:facet>
-                    <h:inputText value="#{g.ocena}" rendered="#{g.edited}" />
-                    <h:outputText value="#{g.ocena}" rendered="#{not g.edited}" />
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Status</f:facet>
-                    <h:inputText value="#{g.status}" rendered="#{g.edited}" />
-                    <h:outputText value="#{g.status}" rendered="#{not g.edited}" />
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Operacje</f:facet>
-                    <h:selectBooleanCheckbox value="#{g.edited}" rendered="#{not g.edited}" onclick="submit()" />
-                    <h:commandButton value="+" rendered="#{not g.edited}">
-                        <f:ajax listener="#{gameController.addRow(g)}" render="@form" execute="@form" />
-                    </h:commandButton>
-                    <h:commandButton value="-" rendered="#{not g.edited}">
-                        <f:ajax listener="#{gameController.delRow(g)}" render="@form" execute="@form" />
-                    </h:commandButton>
-                </h:column>
-            </h:dataTable>
-            <br/>
-            <h:commandButton value="Zapisz dane" action="#{gameController.saveData()}" />
-        </h:form>
-    </h:body>
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <ui:composition template="template.xhtml">
+        <ui:define name="content">
+            <h2>#{msg.welcome} w GameShelf</h2>
+            <h:outputText value="#{msg.loggedAs}: #{sessionController.loggedUser}" />
+            <br/><br/>
+            <h:messages style="color:red;" />
+            
+            <h:form>
+                <h:dataTable value="#{gameController.graList}" var="g" border="1" cellspacing="2">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        <h:outputText value="#{g.id}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Tytuł</f:facet>
+                        <h:inputText value="#{g.tytul}" rendered="#{g.edited}" />
+                        <h:outputText value="#{g.tytul}" rendered="#{not g.edited}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Platforma</f:facet>
+                        <h:inputText value="#{g.platforma}" rendered="#{g.edited}" />
+                        <h:outputText value="#{g.platforma}" rendered="#{not g.edited}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Gatunek</f:facet>
+                        <h:inputText value="#{g.gatunek}" rendered="#{g.edited}" />
+                        <h:outputText value="#{g.gatunek}" rendered="#{not g.edited}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Ocena</f:facet>
+                        <h:inputText value="#{g.ocena}" rendered="#{g.edited}" />
+                        <h:outputText value="#{g.ocena}" rendered="#{not g.edited}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Status</f:facet>
+                        <h:inputText value="#{g.status}" rendered="#{g.edited}" />
+                        <h:outputText value="#{g.status}" rendered="#{not g.edited}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Operacje</f:facet>
+                        <h:selectBooleanCheckbox value="#{g.edited}" rendered="#{not g.edited}" onclick="submit()" />
+                        <h:commandButton value="-" rendered="#{not g.edited}">
+                            <f:ajax listener="#{gameController.delRow(g)}" render="@form" execute="@form" />
+                        </h:commandButton>
+                    </h:column>
+                </h:dataTable>
+                <br/>
+                <h:commandButton value="#{msg.addGame}" action="#{gameController.addNewGame()}" />
+                <h:commandButton value="#{msg.save}" action="#{gameController.saveData()}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
 </html>
