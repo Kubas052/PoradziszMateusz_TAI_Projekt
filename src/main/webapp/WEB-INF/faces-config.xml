@@ -27,12 +27,6 @@
     </managed-bean>
 
     <navigation-rule>
-        <from-view-id>*</from-view-id>
-        <navigation-case>
-            <from-outcome>index</from-outcome>
-            <to-view-id>/index.xhtml</to-view-id>
-            <redirect/>
-        </navigation-case>
         <navigation-case>
             <from-outcome>logonWindow</from-outcome>
             <to-view-id>/logonWindow.xhtml</to-view-id>

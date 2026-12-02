@@ -2,23 +2,32 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
     <h:head>
         <title>#{msg.appName}</title>
+        <h:outputStylesheet library="css" name="styles.css" />
     </h:head>
     <h:body>
-        <div style="background-color: #333; color: white; padding: 10px;">
-            <h1>#{msg.appName}</h1>
-            <h:form>
-                <h:commandLink value="Strona główna" action="index?faces-redirect=true" style="color: white; margin-right: 20px;" />
-                <h:commandLink value="#{msg.logout}" action="logonWindow?faces-redirect=true" style="color: white;" />
-            </h:form>
-        </div>
-        <div style="padding: 20px;">
-            <ui:insert name="content">Domyślna zawartość</ui:insert>
-        </div>
-        <div style="background-color: #eee; padding: 10px; text-align: center;">
-            Autor: Mateusz Poradzisz | #{msg.appName}
-        </div>
+        <f:view locale="#{languageController.locale}">
+            <div class="header">
+                <h1>#{msg.appName}</h1>
+                <h:form>
+                    <h:commandLink value="#{msg.mainPage}" action="index?faces-redirect=true" />
+                    <h:commandLink value="#{msg.infoPage}" action="info?faces-redirect=true" />
+                    <h:commandLink value="Restricted" action="restricted?faces-redirect=true" />
+                    <h:commandLink value="#{msg.logout}" action="#{sessionController.logout()}" rendered="#{sessionController.loggedUser != 'Gość'}" />
+                    <h:commandLink value="#{msg.loginButton}" action="logonWindow?faces-redirect=true" rendered="#{sessionController.loggedUser == 'Gość'}" />
+                    <h:commandLink value="PL" action="#{languageController.setPolish()}" />
+                    <h:commandLink value="EN" action="#{languageController.setEnglish()}" />
+                </h:form>
+            </div>
+            <div class="content">
+                <ui:insert name="content">Domyślna zawartość</ui:insert>
+            </div>
+            <div class="footer">
+                Autor: Mateusz Poradzisz | #{msg.appName}
+            </div>
+        </f:view>
     </h:body>
 </html>

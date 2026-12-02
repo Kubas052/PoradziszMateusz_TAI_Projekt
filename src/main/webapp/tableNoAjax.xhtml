@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <ui:composition template="template.xhtml">
+        <ui:define name="content">
+            <h2>#{msg.welcome} w GameShelf (bez AJAX)</h2>
+            <h:form>
+                <h:dataTable value="#{gameController.graList}" var="g" border="1" cellspacing="2">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        <h:outputText value="#{g.id}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{msg.title}</f:facet>
+                        <h:inputText value="#{g.tytul}" rendered="#{g.edited and sessionController.admin}" />
+                        <h:outputText value="#{g.tytul}" rendered="#{not g.edited or not sessionController.admin}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{msg.platform}</f:facet>
+                        <h:selectOneMenu value="#{g.platforma}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="PC" itemLabel="PC" />
+                            <f:selectItem itemValue="Konsola" itemLabel="#{msg.platformConsole}" />
+                            <f:selectItem itemValue="Telefon" itemLabel="#{msg.platformPhone}" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.platforma == 'PC' ? 'PC' : (g.platforma == 'Konsola' ? msg.platformConsole : msg.platformPhone)}" rendered="#{not g.edited or not sessionController.admin}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{msg.genre}</f:facet>
+                        <h:selectOneMenu value="#{g.gatunek}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="Akcja" itemLabel="#{msg.genreAction}" />
+                            <f:selectItem itemValue="RPG" itemLabel="#{msg.genreRPG}" />
+                            <f:selectItem itemValue="Strategia" itemLabel="#{msg.genreStrategy}" />
+                            <f:selectItem itemValue="Wyścigowa" itemLabel="#{msg.genreRacing}" />
+                            <f:selectItem itemValue="Platformówka" itemLabel="#{msg.genrePlatform}" />
+                            <f:selectItem itemValue="FPS" itemLabel="#{msg.genreFPS}" />
+                            <f:selectItem itemValue="Symulacja" itemLabel="#{msg.genreSimulation}" />
+                            <f:selectItem itemValue="Tycoon" itemLabel="#{msg.genreTycoon}" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.gatunek}" rendered="#{not g.edited or not sessionController.admin}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{msg.rating}</f:facet>
+                        <h:selectOneMenu value="#{g.ocena}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="0" itemLabel="☆☆☆☆☆" />
+                            <f:selectItem itemValue="1" itemLabel="★☆☆☆☆" />
+                            <f:selectItem itemValue="2" itemLabel="★★☆☆☆" />
+                            <f:selectItem itemValue="3" itemLabel="★★★☆☆" />
+                            <f:selectItem itemValue="4" itemLabel="★★★★☆" />
+                            <f:selectItem itemValue="5" itemLabel="★★★★★" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.ocena == 0 ? '☆☆☆☆☆' : (g.ocena == 1 ? '★☆☆☆☆' : (g.ocena == 2 ? '★★☆☆☆' : (g.ocena == 3 ? '★★★☆☆' : (g.ocena == 4 ? '★★★★☆' : '★★★★★'))))}" rendered="#{not g.edited or not sessionController.admin}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{msg.status}</f:facet>
+                        <h:selectOneMenu value="#{g.status}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="Do ogrania" itemLabel="#{msg.statusTodo}" />
+                            <f:selectItem itemValue="W trakcie" itemLabel="#{msg.statusInProgress}" />
+                            <f:selectItem itemValue="Ukończona" itemLabel="#{msg.statusDone}" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.status == 'Do ogrania' ? msg.statusTodo : (g.status == 'W trakcie' ? msg.statusInProgress : msg.statusDone)}" rendered="#{not g.edited or not sessionController.admin}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{msg.operations}</f:facet>
+                        <h:panelGroup rendered="#{sessionController.admin}">
+                            <h:commandButton value="#{msg.edit}" rendered="#{not g.edited}" action="#{gameController.editRow(g)}" />
+                            <h:commandButton value="#{msg.delete}" rendered="#{not g.edited}" action="#{gameController.delRow(g)}" />
+                        </h:panelGroup>
+                    </h:column>
+                </h:dataTable>
+                <br/>
+                <h:panelGroup rendered="#{sessionController.admin}">
+                    <h:commandButton value="#{msg.addGame}" action="#{gameController.addNewGame()}" />
+                    <h:commandButton value="#{msg.save}" action="#{gameController.saveData()}" />
+                </h:panelGroup>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

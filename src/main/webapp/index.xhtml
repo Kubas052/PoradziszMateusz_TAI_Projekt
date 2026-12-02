@@ -7,52 +7,124 @@
     <ui:composition template="template.xhtml">
         <ui:define name="content">
             <h2>#{msg.welcome} w GameShelf</h2>
-            <h:outputText value="#{msg.loggedAs}: #{sessionController.loggedUser}" />
-            <br/><br/>
-            <h:messages style="color:red;" />
-            
-            <h:form>
+            <h:form id="mainForm">
+                <h:outputText value="#{msg.loggedAs}: #{sessionController.loggedUser}" />
+                <br/>
+                <h:outputText value="#{msg.injectedName}: #{sessionController.appNameFromAppController}" />
+                <br/><br/>
+                <div class="stat-box">
+                    <h:outputText value="#{msg.totalGames}: " style="font-weight: bold;" />
+                    <h:outputText value="#{gameController.totalGames}" />
+                    <br/>
+                    <h:outputText value="#{msg.finishedGames}: " style="font-weight: bold;" />
+                    <h:outputText value="#{gameController.finishedGames}" />
+                </div>
+
+                <h:commandLink value="Przejdź do tabeli bez AJAX" action="tableNoAjax?faces-redirect=true" />
+                <br/><br/>
+
+                <h:messages style="color:red;" />
+
                 <h:dataTable value="#{gameController.graList}" var="g" border="1" cellspacing="2">
                     <h:column>
                         <f:facet name="header">ID</f:facet>
                         <h:outputText value="#{g.id}" />
                     </h:column>
                     <h:column>
-                        <f:facet name="header">Tytuł</f:facet>
-                        <h:inputText value="#{g.tytul}" rendered="#{g.edited}" />
-                        <h:outputText value="#{g.tytul}" rendered="#{not g.edited}" />
+                        <f:facet name="header">
+                            #{msg.title} 
+                            <h:commandButton value="▲" action="#{gameController.sort('tytul')}" style="font-size:8px; padding:2px;">
+                                <f:ajax render="@form" execute="@form" />
+                            </h:commandButton>
+                        </f:facet>
+                        <h:inputText value="#{g.tytul}" rendered="#{g.edited and sessionController.admin}" />
+                        <h:outputText value="#{g.tytul}" rendered="#{not g.edited or not sessionController.admin}" />
                     </h:column>
                     <h:column>
-                        <f:facet name="header">Platforma</f:facet>
-                        <h:inputText value="#{g.platforma}" rendered="#{g.edited}" />
-                        <h:outputText value="#{g.platforma}" rendered="#{not g.edited}" />
+                        <f:facet name="header">
+                            #{msg.platform} 
+                            <h:commandButton value="▲" action="#{gameController.sort('platforma')}" style="font-size:8px; padding:2px;">
+                                <f:ajax render="@form" execute="@form" />
+                            </h:commandButton>
+                        </f:facet>
+                        <h:selectOneMenu value="#{g.platforma}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="PC" itemLabel="PC" />
+                            <f:selectItem itemValue="Konsola" itemLabel="#{msg.platformConsole}" />
+                            <f:selectItem itemValue="Telefon" itemLabel="#{msg.platformPhone}" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.platforma == 'PC' ? 'PC' : (g.platforma == 'Konsola' ? msg.platformConsole : msg.platformPhone)}" rendered="#{not g.edited or not sessionController.admin}" />
                     </h:column>
                     <h:column>
-                        <f:facet name="header">Gatunek</f:facet>
-                        <h:inputText value="#{g.gatunek}" rendered="#{g.edited}" />
-                        <h:outputText value="#{g.gatunek}" rendered="#{not g.edited}" />
+                        <f:facet name="header">
+                            #{msg.genre} 
+                            <h:commandButton value="▲" action="#{gameController.sort('gatunek')}" style="font-size:8px; padding:2px;">
+                                <f:ajax render="@form" execute="@form" />
+                            </h:commandButton>
+                        </f:facet>
+                        <h:selectOneMenu value="#{g.gatunek}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="Akcja" itemLabel="#{msg.genreAction}" />
+                            <f:selectItem itemValue="RPG" itemLabel="#{msg.genreRPG}" />
+                            <f:selectItem itemValue="Strategia" itemLabel="#{msg.genreStrategy}" />
+                            <f:selectItem itemValue="Wyścigowa" itemLabel="#{msg.genreRacing}" />
+                            <f:selectItem itemValue="Platformówka" itemLabel="#{msg.genrePlatform}" />
+                            <f:selectItem itemValue="FPS" itemLabel="#{msg.genreFPS}" />
+                            <f:selectItem itemValue="Symulacja" itemLabel="#{msg.genreSimulation}" />
+                            <f:selectItem itemValue="Tycoon" itemLabel="#{msg.genreTycoon}" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.gatunek == 'Akcja' ? msg.genreAction : (g.gatunek == 'RPG' ? msg.genreRPG : (g.gatunek == 'Strategia' ? msg.genreStrategy : (g.gatunek == 'Wyścigowa' ? msg.genreRacing : (g.gatunek == 'Platformówka' ? msg.genrePlatform : (g.gatunek == 'FPS' ? msg.genreFPS : (g.gatunek == 'Symulacja' ? msg.genreSimulation : msg.genreTycoon))))))}" rendered="#{not g.edited or not sessionController.admin}" />
                     </h:column>
                     <h:column>
-                        <f:facet name="header">Ocena</f:facet>
-                        <h:inputText value="#{g.ocena}" rendered="#{g.edited}" />
-                        <h:outputText value="#{g.ocena}" rendered="#{not g.edited}" />
+                        <f:facet name="header">
+                            #{msg.rating} 
+                            <h:commandButton value="▲" action="#{gameController.sort('ocena')}" style="font-size:8px; padding:2px;">
+                                <f:ajax render="@form" execute="@form" />
+                            </h:commandButton>
+                        </f:facet>
+                        <h:selectOneMenu value="#{g.ocena}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="0" itemLabel="☆☆☆☆☆" />
+                            <f:selectItem itemValue="1" itemLabel="★☆☆☆☆" />
+                            <f:selectItem itemValue="2" itemLabel="★★☆☆☆" />
+                            <f:selectItem itemValue="3" itemLabel="★★★☆☆" />
+                            <f:selectItem itemValue="4" itemLabel="★★★★☆" />
+                            <f:selectItem itemValue="5" itemLabel="★★★★★" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.ocena == 0 ? '☆☆☆☆☆' : (g.ocena == 1 ? '★☆☆☆☆' : (g.ocena == 2 ? '★★☆☆☆' : (g.ocena == 3 ? '★★★☆☆' : (g.ocena == 4 ? '★★★★☆' : '★★★★★'))))}" rendered="#{not g.edited or not sessionController.admin}" />
                     </h:column>
                     <h:column>
-                        <f:facet name="header">Status</f:facet>
-                        <h:inputText value="#{g.status}" rendered="#{g.edited}" />
-                        <h:outputText value="#{g.status}" rendered="#{not g.edited}" />
+                        <f:facet name="header">
+                            #{msg.status} 
+                            <h:commandButton value="▲" action="#{gameController.sort('status')}" style="font-size:8px; padding:2px;">
+                                <f:ajax render="@form" execute="@form" />
+                            </h:commandButton>
+                        </f:facet>
+                        <h:selectOneMenu value="#{g.status}" rendered="#{g.edited and sessionController.admin}">
+                            <f:selectItem itemValue="Do ogrania" itemLabel="#{msg.statusTodo}" />
+                            <f:selectItem itemValue="W trakcie" itemLabel="#{msg.statusInProgress}" />
+                            <f:selectItem itemValue="Ukończona" itemLabel="#{msg.statusDone}" />
+                        </h:selectOneMenu>
+                        <h:outputText value="#{g.status == 'Do ogrania' ? msg.statusTodo : (g.status == 'W trakcie' ? msg.statusInProgress : msg.statusDone)}" rendered="#{not g.edited or not sessionController.admin}" />
                     </h:column>
                     <h:column>
-                        <f:facet name="header">Operacje</f:facet>
-                        <h:selectBooleanCheckbox value="#{g.edited}" rendered="#{not g.edited}" onclick="submit()" />
-                        <h:commandButton value="-" rendered="#{not g.edited}">
-                            <f:ajax listener="#{gameController.delRow(g)}" render="@form" execute="@form" />
-                        </h:commandButton>
+                        <f:facet name="header">#{msg.operations}</f:facet>
+                        <h:panelGroup rendered="#{sessionController.admin}">
+                            <h:commandButton value="#{msg.edit}" rendered="#{not g.edited}" action="#{gameController.editRow(g)}" immediate="true">
+                                <f:ajax render="@form" execute="@this" />
+                            </h:commandButton>
+                            <h:commandButton value="#{msg.delete}" rendered="#{not g.edited}" action="#{gameController.delRow(g)}">
+                                <f:ajax render="@form" execute="@this" />
+                            </h:commandButton>
+                        </h:panelGroup>
                     </h:column>
                 </h:dataTable>
                 <br/>
-                <h:commandButton value="#{msg.addGame}" action="#{gameController.addNewGame()}" />
-                <h:commandButton value="#{msg.save}" action="#{gameController.saveData()}" />
+                <h:panelGroup rendered="#{sessionController.admin}">
+                    <h:commandButton value="#{msg.addGame}" action="#{gameController.addNewGame()}">
+                        <f:ajax render="@form" execute="@form" />
+                    </h:commandButton>
+                    <h:commandButton value="#{msg.save}" action="#{gameController.saveData()}">
+                        <f:ajax render="@form" execute="@form" />
+                    </h:commandButton>
+                </h:panelGroup>
             </h:form>
         </ui:define>
     </ui:composition>

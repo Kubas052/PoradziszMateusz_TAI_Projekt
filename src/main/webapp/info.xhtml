@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <ui:composition template="template.xhtml">
+        <ui:define name="content">
+            <h2>#{msg.infoTitle}</h2>
+            <h:panelGrid columns="2" border="1" cellpadding="5">
+                <h:outputText value="#{msg.loggedAs}:" style="font-weight:bold;" />
+                <h:outputText value="#{sessionController.loggedUser}" />
+                
+                <h:outputText value="#{msg.userRole}:" style="font-weight:bold;" />
+                <h:outputText value="#{sessionController.role}" />
+                
+                <h:outputText value="#{msg.sessionId}:" style="font-weight:bold;" />
+                <h:outputText value="#{sessionController.getSessionId()}" />
+                
+                <h:outputText value="#{msg.appNameInjected}:" style="font-weight:bold;" />
+                <h:outputText value="#{sessionController.appNameFromAppController}" />
+            </h:panelGrid>
+            <br/>
+            <h:outputText value="#{msg.cookiesInfo}" />
+        </ui:define>
+    </ui:composition>
+</html>

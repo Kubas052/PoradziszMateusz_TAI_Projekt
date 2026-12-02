@@ -5,15 +5,18 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
     <ui:composition template="template.xhtml">
         <ui:define name="content">
-            <h2>Zaloguj się do GameShelf</h2>
+            <h2>#{msg.loginTitle}</h2>
             <h:form>
                 <h:outputText value="#{sessionController.errorMessage}" style="color:red; font-weight:bold;" />
                 <br/><br/>
-                <h:outputLabel value="Login: " />
-                <h:inputText value="#{sessionController.loginInput}" /><br/><br/>
-                <h:outputLabel value="Hasło: " />
-                <h:inputSecret value="#{sessionController.passwordInput}" /><br/><br/>
-                <h:commandButton value="Zaloguj" action="#{sessionController.login()}" />
+                
+                <h:outputLabel value="#{msg.loginLabel}: " title="Wpisz: user (dla zwykłego) lub admin (dla admina)" />
+                <h:inputText value="#{sessionController.loginInput}" style="width: 200px;" title="user / user2 / admin" /><br/><br/>
+                
+                <h:outputLabel value="#{msg.passwordLabel}: " title="Hasło: user / user2 / admin123" />
+                <h:inputSecret value="#{sessionController.passwordInput}" style="width: 200px;" title="user / user2 / admin123" /><br/><br/>
+                
+                <h:commandButton value="#{msg.loginButton}" action="#{sessionController.login()}" title="Zaloguj jako: user / user2 / admin" />
             </h:form>
         </ui:define>
     </ui:composition>
